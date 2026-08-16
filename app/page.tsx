@@ -11,7 +11,7 @@ const trips = [
     tone: "jade",
   },
   {
-    slug: "kotakinabalu",
+    slug: "kota-kinabalu",
     eyebrow: "BORNEO, SLOWLY",
     city: "亚庇",
     subtitle: "雨林、海滩与婆罗洲落日",

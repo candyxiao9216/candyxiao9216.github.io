@@ -10,6 +10,7 @@ const routes = [
   { path: "/", file: "index.html" },
   { path: "/trip/singapore", file: "trip/singapore/index.html" },
   { path: "/trip/kota-kinabalu", file: "trip/kota-kinabalu/index.html" },
+  { path: "/trip/kota-kinabalu", file: "trip/kotakinabalu/index.html" },
 ];
 
 await rm(outputRoot, { recursive: true, force: true });

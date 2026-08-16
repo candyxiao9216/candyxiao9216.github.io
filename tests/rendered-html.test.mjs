@@ -17,6 +17,7 @@ test("首页展示两个旅行方案", async () => {
   assert.match(html, /南洋双城/);
   assert.match(html, /新加坡/);
   assert.match(html, /亚庇/);
+  assert.match(html, /href="\/trip\/kota-kinabalu"/);
   assert.match(html, /一家五口的/);
   assert.doesNotMatch(html, /codex-preview|Building your site/);
 });
