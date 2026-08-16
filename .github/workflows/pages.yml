@@ -1,0 +1,48 @@
+name: 发布旅行路书网页
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 读取网页源代码
+        uses: actions/checkout@v4
+      - name: 准备运行环境
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: 安装依赖
+        run: npm ci
+      - name: 构建网页
+        run: npm run build
+      - name: 导出静态页面
+        run: node scripts/export-github-pages.mjs
+      - name: 上传网页文件
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: github-pages
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: 发布 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
